@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #EAF6F4;
+    color: #0B2A3A;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', system-ui, sans-serif;
+    font-weight: 800;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #EAF6F4; }
+  ::-webkit-scrollbar-thumb { background: #19B8A6; border-radius: 3px; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #19B8A6, #0E8577);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Cards sit white on the light teal/mist background */
+  .card {
+    background: #ffffff;
+    border: 1px solid #C8E8E3;
+    border-radius: 1rem;
+    box-shadow: 0 2px 16px rgba(11,42,58,0.06);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+  .card:hover {
+    box-shadow: 0 8px 36px rgba(11,42,58,0.11);
+    border-color: #19B8A6;
+    transform: translateY(-2px);
+  }
+
+  /* Soft teal section (default) */
+  .section-mist { background-color: #EAF6F4; }
+
+  /* Slightly deeper teal for alternating sections */
+  .section-teal-soft { background-color: #D4EFE9; }
+
+  /* Pure white for contrast sections */
+  .section-white { background-color: #FFFFFF; }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-300;
+    background: #19B8A6;
+    color: #ffffff;
+    padding: 0.75rem 2rem;
+    font-family: 'Sora', sans-serif;
+    box-shadow: 0 4px 20px rgba(25,184,166,0.3);
+  }
+  .btn-primary:hover {
+    background: #0E8577;
+    box-shadow: 0 6px 28px rgba(25,184,166,0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-300;
+    border: 2px solid #19B8A6;
+    color: #19B8A6;
+    padding: 0.7rem 2rem;
+    font-family: 'Sora', sans-serif;
+  }
+  .btn-outline:hover {
+    background: #EAF6F4;
+    color: #0E8577;
+    border-color: #0E8577;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-300;
+    background: #0B2A3A;
+    color: #ffffff;
+    padding: 0.75rem 2rem;
+    font-family: 'Sora', sans-serif;
+  }
+  .btn-dark:hover {
+    background: #1E3E50;
+    transform: translateY(-1px);
+  }
+}
