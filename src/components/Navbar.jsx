@@ -40,9 +40,9 @@ export default function Navbar() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <img
-                src="/logo.png"
+                src="/logo-white.svg"
                 alt="Alphagrit Logo"
-                className="h-11 w-auto object-contain brightness-0 invert"
+                className="h-10 w-auto object-contain"
               />
               <div>
                 <div className="font-display font-extrabold text-xl text-white leading-none tracking-tight">

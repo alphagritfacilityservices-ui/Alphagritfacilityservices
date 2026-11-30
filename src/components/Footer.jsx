@@ -27,7 +27,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-3 mb-5 group">
-              <img src="/logo.png" alt="Alphagrit Logo" className="h-10 w-auto object-contain brightness-200" />
+              <img src="/logo-white.svg" alt="Alphagrit Logo" className="h-10 w-auto object-contain" />
               <div>
                 <div className="font-display font-extrabold text-lg text-white leading-none">ALPHAGRIT</div>
                 <div className="text-[10px] text-fresh-teal font-semibold tracking-[0.18em] uppercase mt-0.5">Facility Services</div>
