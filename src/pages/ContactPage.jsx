@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle, Loader2 } from 'lucide-react'
 
 const contactInfo = [
   { icon: Phone, label: 'Phone', value: '+61 431 415 175', href: 'tel:+61431415175', color: '#19B8A6' },
@@ -29,12 +29,52 @@ export default function ContactPage() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true })
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [form, setForm] = useState({
     name: '', email: '', phone: '', company: '', service: '', message: '',
   })
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-  const handleSubmit = (e) => { e.preventDefault(); setSubmitted(true) }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setErrorMessage('')
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '34059d13-2eb4-48bc-9bf9-92ec9d8aeed2',
+          subject: `New Facility Quote Request from ${form.name}`,
+          from_name: 'Alphagrit Facility Services Website',
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          company: form.company,
+          service: form.service,
+          message: form.message,
+        }),
+      })
+
+      const data = await response.json()
+      if (data.success) {
+        setSubmitted(true)
+        setForm({ name: '', email: '', phone: '', company: '', service: '', message: '' })
+      } else {
+        setErrorMessage(data.message || 'Something went wrong. Please try again or call us directly.')
+      }
+    } catch (err) {
+      setErrorMessage('Failed to send message. Please call us directly at +61 431 415 175.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <main className="pt-20">
@@ -198,9 +238,28 @@ export default function ContactPage() {
                         />
                       </div>
 
-                      <button type="submit" className="btn-primary w-full gap-2">
-                        <Send size={16} />
-                        Send Message
+                      {errorMessage && (
+                        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-medium">
+                          {errorMessage}
+                        </div>
+                      )}
+
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        className="btn-primary w-full gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                      >
+                        {loading ? (
+                          <>
+                            <Loader2 size={16} className="animate-spin" />
+                            Sending Message...
+                          </>
+                        ) : (
+                          <>
+                            <Send size={16} />
+                            Send Message
+                          </>
+                        )}
                       </button>
                     </form>
                   </>
